@@ -7,7 +7,7 @@ class AppConfig {
 
   // <<API_BASE_URL>> Your Flask server, e.g. 'https://your-server.com'
   // Leave empty to run fully on-device (detection still works).
-  static const String apiBaseUrl = '';
+  static const String apiBaseUrl = 'http://localhost:5000';
 
   // <<API_ENDPOINTS>> Match these to your Flask routes.
   static const String uploadPath = '/api/transactions/upload';

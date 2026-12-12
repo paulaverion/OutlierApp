@@ -6,7 +6,11 @@ class AuthService {
   AuthService._();
   static final instance = AuthService._();
   final ValueNotifier<bool> signedIn = ValueNotifier(false);
-
+  String? _email;
+  String get userEmail {
+    final e = AppConfig.useFirebase ? FirebaseAuth.instance.currentUser?.email : _email;
+    return (e == null || e.trim().isEmpty) ? 'analyst' : e.trim();
+  }
   void init() {
     if (AppConfig.useFirebase) {
       FirebaseAuth.instance.authStateChanges().listen((u) => signedIn.value = u != null);
@@ -15,6 +19,7 @@ class AuthService {
 
   /// Returns an error message, or null on success.
   Future<String?> signIn(String email, String pass) => _run(() async {
+        _email = email;
         if (AppConfig.useFirebase) {
           await FirebaseAuth.instance.signInWithEmailAndPassword(email: email, password: pass);
         } else {
@@ -23,6 +28,7 @@ class AuthService {
       });
 
   Future<String?> register(String email, String pass) => _run(() async {
+        _email = email;
         if (AppConfig.useFirebase) {
           await FirebaseAuth.instance.createUserWithEmailAndPassword(email: email, password: pass);
         } else {
